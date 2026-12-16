@@ -74,3 +74,15 @@ int enable_oqs(WOLFSSL_CTX *ctx, int device_id)
 wolfSSL documents its [earlier built-in liboqs integration](https://www.wolfssl.com/documentation/manuals/wolfssl/appendix09.html). Its [ML-KEM callback](https://github.com/wolfSSL/wolfssl-examples/tree/master/pq/ml_kem_cryptocb) and [TLS 1.3 example](https://github.com/wolfSSL/wolfssl-examples/tree/master/pq/tls_cryptocb) demonstrate dispatch back to native wolfCrypt. The contribution here is the external liboqs backend and the interoperability checks.
 
 This project grew out of the [CoAP and MQTT-SN benchmark adapter](https://github.com/qursa-uc3m/libcoap-pqc-bench/blob/e6050995a3a66cfda1e62650013703ba6442a414/benchmark/oqs/kem.c). The standalone version leaves device registration to the application, uses wolfCrypt's RNG and keeps measurement code out of the callback.
+
+## Extending the adapter
+
+This implementation handles ML-KEM only. [wolfSSL 5.9.4's callback types](https://github.com/wolfSSL/wolfssl/blob/v5.9.4-stable/wolfssl/wolfcrypt/types.h#L1696-L1808) also cover FrodoKEM and signatures such as ML-DSA, Falcon and SLH-DSA. Each needs its own key conversion, operation handling and interoperability tests. A signature adapter must preserve the message and context semantics expected by both libraries. A new TLS group also needs negotiation and wire-format support in both peers.
+
+## License and attribution
+
+Copyright (c) 2025-2026 Javier Blanco-Romero ([@fj-blanco](https://github.com/fj-blanco))<br>
+Pervasive Computing Laboratory (PerLab)<br>
+Telematic Engineering Department, Universidad Carlos III de Madrid ([@perlab-uc3m](https://github.com/perlab-uc3m))
+
+The [MIT License](LICENSE) covers the original code in this repository. Dependencies retain their own licenses. Review [wolfSSL's GPLv3 and commercial licensing options](https://www.wolfssl.com/license/) and the [liboqs license and component notices](https://github.com/open-quantum-safe/liboqs/blob/0.17.0/LICENSE.txt) before distributing a combined build.
