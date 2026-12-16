@@ -77,6 +77,8 @@ This project grew out of the [CoAP and MQTT-SN benchmark adapter](https://github
 
 ## Extending the adapter
 
+For **HQC or FrodoKEM** in DTLS 1.3, use [wolfssl-oqs-groups](https://github.com/qursa-uc3m/wolfssl-oqs-groups). That project provides versioned wolfSSL patches for private-use groups, with its own DTLS loopback tests. It works independently of this callback.
+
 This implementation handles ML-KEM only. [wolfSSL 5.9.4's callback types](https://github.com/wolfSSL/wolfssl/blob/v5.9.4-stable/wolfssl/wolfcrypt/types.h#L1696-L1808) also cover FrodoKEM and signatures such as ML-DSA, Falcon and SLH-DSA. Each needs its own key conversion, operation handling and interoperability tests. A signature adapter must preserve the message and context semantics expected by both libraries. A new TLS group also needs negotiation and wire-format support in both peers.
 
 ## License and attribution
